@@ -127,7 +127,7 @@ def generate_daily_summary():
     '(rally | surge | gain | rise | fall | drop | decline | correction)'
     )
     
-    for page in range(1,4):
+    for page in range(1,3):
         articles = fetch_news(market_query,page)
         market_news.extend(articles)
     
@@ -190,7 +190,7 @@ def generate_daily_summary():
     return summary
 
 def run_daily_summary_with_retry():
-    max_attempts = 10
+    max_attempts = 5
 
     for attempt in range(1,max_attempts+1):
         try:
